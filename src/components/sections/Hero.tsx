@@ -157,6 +157,31 @@ const Hero = memo(() => {
           <p dangerouslySetInnerHTML={{ __html: heroData.storyHook }} />
         </div>
 
+        {/* Playground teaser: the one thing to try before scrolling on */}
+        <Link
+          href="/playground"
+          className="playground-card"
+          style={{ marginBottom: 48 }}
+          aria-label="Play the Playground: drive through my career in a 3D voxel world"
+        >
+          <div className="playground-card-media">
+            <img src="/playground/preview.webp" alt="" width={960} height={598} />
+            <span className="playground-badge">PLAYABLE</span>
+          </div>
+          <div className="playground-card-body">
+            <div className="playground-kicker">PLAYGROUND</div>
+            <div className="playground-title">Drive through my career</div>
+            <div className="playground-desc">
+              Ride a hover bike down a voxel road where every sign is a year of my
+              work. Runs right in your browser, on desktop or phone.
+            </div>
+            <div className="playground-cta-row">
+              <span className="playground-cta">PLAY NOW</span>
+              <span className="playground-keys">No install · WASD or touch</span>
+            </div>
+          </div>
+        </Link>
+
         {/* Impact stats */}
         <div
           role="list"
@@ -240,14 +265,6 @@ const Hero = memo(() => {
               {btn.text}
             </button>
           ))}
-          <Link
-            href="/playground"
-            className="btn-mc btn-mc-secondary"
-            title="Drive the career road in 3D"
-            aria-label="Drive the career road in 3D"
-          >
-            PLAYGROUND
-          </Link>
         </div>
 
         {/* XP bar */}

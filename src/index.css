@@ -405,6 +405,128 @@
   }
   .featured-callout:hover .featured-arrow { opacity: 1; transform: translateY(-50%) translateX(4px); }
 
+  /* Playground teaser (hero): a full-bleed "game cover" banner */
+  .playground-card {
+    position: relative;
+    display: block;
+    max-width: 720px;
+    width: 100%;
+    aspect-ratio: 720 / 300;
+    overflow: hidden;
+    text-decoration: none;
+    background: #0D0D12;
+    border: 2px solid rgba(245,197,66,0.5);
+    box-shadow: 0 6px 0 rgba(0,0,0,0.45), 0 12px 40px rgba(245,197,66,0.12);
+    clip-path: polygon(0 6px, 6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px));
+    animation: fadeUp 0.7s ease 0.6s both;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .playground-card:hover, .playground-card:focus-visible {
+    transform: translateY(-3px);
+    border-color: var(--gold);
+    box-shadow: 0 6px 0 rgba(0,0,0,0.45), 0 16px 48px rgba(245,197,66,0.25);
+  }
+  .playground-card-media { position: absolute; inset: 0; }
+  .playground-card-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 60% 60%;
+    animation: pgDrift 10s ease-in-out infinite alternate;
+    transition: filter 0.25s;
+  }
+  .playground-card:hover .playground-card-media img { filter: brightness(1.15) saturate(1.1); }
+  .playground-card-media::after {
+    /* darken the left side so the text reads; the lamp-lit right side stays bright */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(13,13,18,0.92) 0%, rgba(13,13,18,0.7) 38%, rgba(13,13,18,0.05) 70%);
+  }
+  .playground-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    font-family: var(--font-headings);
+    font-size: 0.45rem;
+    letter-spacing: 0.15em;
+    color: #0D0D12;
+    background: var(--gold);
+    padding: 6px 8px;
+    box-shadow: 0 3px 0 var(--gold-dark);
+    animation: pgBlink 1.6s steps(2, jump-none) infinite;
+  }
+  .playground-card-body {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    max-width: 58%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 22px 26px;
+    text-align: left;
+  }
+  .playground-kicker {
+    font-family: var(--font-headings);
+    font-size: 0.5rem;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+  }
+  .playground-title {
+    font-family: var(--font-primary);
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #fff;
+    text-shadow: 0 2px 0 rgba(0,0,0,0.6);
+  }
+  .playground-desc {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.78);
+  }
+  .playground-cta-row { display: flex; align-items: center; gap: 14px; margin-top: 4px; flex-wrap: wrap; }
+  .playground-cta {
+    font-family: var(--font-headings);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    color: #0D0D12;
+    background: var(--gold);
+    padding: 12px 18px;
+    box-shadow: 0 4px 0 var(--gold-dark);
+    clip-path: polygon(0 4px, 4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px));
+    transition: transform 0.1s, background 0.15s;
+  }
+  .playground-card:hover .playground-cta { background: #FFD966; transform: translateY(-1px); }
+  .playground-card:active .playground-cta { transform: translateY(2px); }
+  .playground-keys {
+    font-family: var(--font-vt323);
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.05em;
+  }
+  @keyframes pgDrift { from { transform: scale(1.03); } to { transform: scale(1.12); } }
+  @keyframes pgBlink { 50% { opacity: 0.55; } }
+  @media (max-width: 640px) {
+    /* stacked: picture on top (bike visible), text below; the picture fades into the panel */
+    .playground-card { aspect-ratio: auto; }
+    .playground-card-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+    .playground-card-media img { object-position: 50% 70%; }
+    .playground-card-media::after {
+      background: linear-gradient(0deg, #0D0D12 0%, rgba(13,13,18,0.35) 28%, rgba(13,13,18,0) 55%);
+    }
+    .playground-card-body { height: auto; max-width: none; padding: 4px 18px 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .playground-card-media img, .playground-badge { animation: none; }
+  }
+
   /* XP bar */
   .xp-track {
     height: 10px;
