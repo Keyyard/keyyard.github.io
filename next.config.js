@@ -13,6 +13,8 @@ const securityHeaders = [
 ];
 
 export default withBundleAnalyzer({
+  // Let phones on the local network load dev assets (npm run dev, then http://<your-LAN-IP>:3000)
+  allowedDevOrigins: ["192.168.*.*", "10.*.*.*", "*.local"],
   eslint: {
     ignoreDuringBuilds: true,
   },

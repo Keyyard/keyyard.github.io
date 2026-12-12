@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { useCallback, memo } from "react";
 import { heroData } from "../../data";
 
@@ -239,6 +240,14 @@ const Hero = memo(() => {
               {btn.text}
             </button>
           ))}
+          <Link
+            href="/playground"
+            className="btn-mc btn-mc-secondary"
+            title="Drive the career road in 3D"
+            aria-label="Drive the career road in 3D"
+          >
+            PLAYGROUND
+          </Link>
         </div>
 
         {/* XP bar */}

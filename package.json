@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
+    "editor": "node scripts/editor.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
