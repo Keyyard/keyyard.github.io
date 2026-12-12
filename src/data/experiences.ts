@@ -127,16 +127,6 @@ export const experiences: Experience[] = [
     ],
   },
   {
-    title: "Founder",
-    company_name: "Productivitism",
-    company_url: "https://productivitism.com/",
-    date: "Mar 2026 - Present",
-    tier: "stone",
-    details: [
-      "Building tools and content to help people maintain focus and productivity in the digital age.",
-    ],
-  },
-  {
     title: "Middle Developer",
     company_name: "Lumina Studios | Official Minecraft Partner",
     company_url: "",
@@ -164,7 +154,7 @@ export const experiences: Experience[] = [
     date: "August 2026 - Present",
     tier: "grass",
     details: [
-      "Starfish Studios is an official Minecraft Partner who developps Disney's Crossover DLCs like Moana 2 and SpongeBob DLCs. I work on entities, gameplay mechanics, and scripting systems to deliver engaging Minecraft experiences here.",
+      "Starfish Studios is an official Minecraft Partner that develops Disney's Crossover DLCs like Moana 2 and SpongeBob DLCs. I work on entities, gameplay mechanics, and scripting systems to deliver engaging Minecraft experiences here.",
     ],
   },
 ];

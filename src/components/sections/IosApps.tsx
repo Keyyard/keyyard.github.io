@@ -143,6 +143,7 @@ function AppShowcase({ app }: { app: App }) {
           }}
         >
           {/* App Store button */}
+          {app.appStoreUrl && (
           <a
             href={app.appStoreUrl}
             target="_blank"
@@ -181,6 +182,7 @@ function AppShowcase({ app }: { app: App }) {
               </div>
             </div>
           </a>
+          )}
 
           {/* Website link */}
           <a

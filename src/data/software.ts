@@ -120,12 +120,20 @@ export interface IosApp {
   description: string;
   icon: string;
   banner?: string;
-  appStoreUrl: string;
+  appStoreUrl?: string;
   landingUrl: string;
   platform: "iOS";
 }
 
 export const iosApps: IosApp[] = [
+  {
+    title: "Acid Photolab",
+    tagline: "Grunge poster maker for iPhone",
+    description: "Turn a photo into a grunge poster, zine page or cover.",
+    icon: "https://acidphotolab.keyyard.xyz/icon-180.png",
+    landingUrl: "https://acidphotolab.keyyard.xyz",
+    platform: "iOS",
+  },
   {
     title: "No Doomscrolling",
     tagline: "Take Back Your Time",
