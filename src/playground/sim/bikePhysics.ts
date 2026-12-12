@@ -1,5 +1,6 @@
 import { BIKE_HALF_EXTENTS, GRAVITY, clamp, damp, wrapAngle, type BikeState, type InputState } from "../core";
 import type { WorldData } from "../world";
+import { BLOCKS } from "../world/blocks";
 import { createMoveOpts, createMoveResult, hoverGround, lastProbeSawSlope, moveBox, resetProbeSlope } from "./collide";
 
 const DEG = Math.PI / 180;
@@ -36,6 +37,13 @@ export const BIKE_TUNING = {
   steerFullSpeed: 4,
   steerLambda: 14,
   airSteer: 0.35,
+
+  // off-road (grass, dirt, sand): lower top speed, softer launch, extra bleed when arriving fast
+  offroadSpeedMul: 0.55,
+  offroadAccelMul: 0.7,
+  offroadOverspeedDecel: 14,
+  /** How fast the off-road factor blends in/out (1/s), so road edges do not snap. */
+  offroadBlend: 6,
 
   // grip and drift
   grip: 8,
@@ -161,12 +169,15 @@ export interface BikeAux {
   airVy: number;
   /** A probe or the box is on a slope this step (informational: HUD / effects). */
   onSlope: boolean;
+  /** 0 on road, 1 fully on grass/dirt/sand (smoothed). */
+  offroad: number;
   /** Accumulated since the caller last cleared them (see resetBikeEvents). */
   events: BikeEvents;
 }
 
 export const createBikeAux = (): BikeAux => ({
   ridden: false,
+  offroad: 0,
   steer: 0,
   slope: 0,
   groundRoll: 0,
@@ -220,6 +231,11 @@ export function resetBike(s: BikeState, x: number, y: number, z: number, yaw: nu
 export const bikeRestY = (groundY: number) => groundY + BIKE_TUNING.rideHeight + BIKE_HALF_EXTENTS[1];
 
 const defaultAux = createBikeAux();
+
+/** Soft ground: grass, dirt, sand and their slopes. */
+const OFFROAD_BLOCKS = new Set(
+  BLOCKS.filter((b) => /^(grass|dirt|dirt_dark|sand|grass_slope_[nesw])$/.test(b.name)).map((b) => b.id),
+);
 const move = createMoveResult();
 const moveOpts = createMoveOpts({ footX: 0, footZ: 0, hover: true });
 
@@ -282,6 +298,14 @@ export function stepBike(world: WorldData, s: BikeState, input: InputState, dt: 
   aux.onSlope = lastProbeSawSlope();
   const grounded = n > 0;
 
+  // ── surface: soft ground slows the bike (kept while airborne so a jump does not reset it) ──
+  if (grounded) {
+    const surf = world.get(Math.floor(px), Math.floor(sum / n - 0.01), Math.floor(pz));
+    const target = OFFROAD_BLOCKS.has(surf) ? 1 : 0;
+    aux.offroad += (target - aux.offroad) * Math.min(1, T.offroadBlend * dt);
+  }
+  const offroad = aux.offroad;
+
   // ── boost meter ──
   const wantBoost = ridden && input.boost;
   if (!wantBoost) aux.boostLockout = false;
@@ -299,7 +323,7 @@ export function stepBike(world: WorldData, s: BikeState, input: InputState, dt: 
   // ── longitudinal ──
   let throttle = ridden ? clamp(input.throttle, -1, 1) : 0;
   if (s.boosting) throttle = Math.max(throttle, 1);
-  const maxS = s.boosting ? T.boostMaxSpeed : T.maxSpeed;
+  const maxS = (s.boosting ? T.boostMaxSpeed : T.maxSpeed) * (1 + (T.offroadSpeedMul - 1) * offroad);
   const airMul = grounded ? 1 : T.airAccelMul;
   const dragMul = grounded ? 1 : T.airDragMul;
   const drag = (T.dragLin * Math.abs(vF) + T.dragQuad * vF * vF) * dragMul;
@@ -308,7 +332,7 @@ export function stepBike(world: WorldData, s: BikeState, input: InputState, dt: 
       vF = Math.min(0, vF + T.brakeDecel * throttle * dt);
     } else if (vF < maxS) {
       const r = Math.max(0, vF) / maxS;
-      const acc = T.accel * (s.boosting ? T.boostAccelMul : 1) * airMul;
+      const acc = T.accel * (s.boosting ? T.boostAccelMul : 1) * airMul * (1 + (T.offroadAccelMul - 1) * offroad);
       // drag is compensated under throttle so full throttle settles exactly at maxS
       vF = Math.min(maxS, vF + (acc * throttle * Math.max(0, 1 - Math.pow(r, T.accelCurve)) + drag * throttle) * dt);
     }
@@ -325,7 +349,10 @@ export function stepBike(world: WorldData, s: BikeState, input: InputState, dt: 
     const dv = Math.min(Math.abs(vF), drag * dt);
     vF -= Math.sign(vF) * dv;
   }
-  if (vF > maxS) vF = Math.max(maxS, vF - T.overspeedDecel * dt);
+  if (vF > maxS) {
+    const decel = T.overspeedDecel + (grounded ? T.offroadOverspeedDecel * offroad : 0);
+    vF = Math.max(maxS, vF - decel * dt);
+  }
   if (ridden && input.handbrake && grounded && vF > 0) vF = Math.max(0, vF - T.handbrakeDecel * dt);
   if (!ridden && grounded) {
     const k = Math.max(0, 1 - (T.parkBrakeDecel * dt) / Math.max(1e-3, Math.hypot(vF, vL)));

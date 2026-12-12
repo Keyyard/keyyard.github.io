@@ -142,10 +142,14 @@ export interface PlayerState {
 }
 
 export type Quality = "low" | "high";
+/** What the player picked. "auto" lets AutoQuality pick `quality` and the pixel ratio from frame times. */
+export type QualityMode = "auto" | Quality;
 
 export interface Settings {
   muted: boolean;
+  /** Effective quality the renderer uses (set by AutoQuality when qualityMode is "auto"). */
   quality: Quality;
+  qualityMode: QualityMode;
   showTouch: boolean;
 }
 

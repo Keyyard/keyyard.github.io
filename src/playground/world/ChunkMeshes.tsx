@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import { Group, Mesh, MeshLambertMaterial } from "three";
+import { Fog, Group, Mesh, MeshLambertMaterial } from "three";
 import type { BufferGeometry } from "three";
 import type { Quality } from "../core";
 import { meshChunk } from "./mesher";
@@ -45,6 +45,7 @@ const MAX_BUDGET = 64;
 
 export function ChunkMeshes({ world, quality = "high", budget = 4, maxDistance = 260 }: ChunkMeshesProps) {
   const camera = useThree((s) => s.camera);
+  const scene = useThree((s) => s.scene);
 
   const ctx = useMemo(() => {
     const group = new Group();
@@ -115,6 +116,26 @@ export function ChunkMeshes({ world, quality = "high", budget = 4, maxDistance =
     },
     [ctx],
   );
+
+  // Distance LOD: a chunk whose nearest point is past the fog's far plane is pure fog colour,
+  // so skip drawing it (fewer draw calls and shadow casters; nothing visible changes).
+  const cull = useMemo(() => ({ frame: 0 }), []);
+  useFrame(() => {
+    if (++cull.frame % 6 !== 0) return;
+    const fog = scene.fog;
+    const far = fog instanceof Fog ? fog.far : maxDistance;
+    const r = far + 14; // + chunk half-diagonal (8·√3 ≈ 13.9)
+    const r2 = r * r;
+    const cp = camera.position;
+    ctx.entries.forEach((e, key) => {
+      const chunk = world.chunks.get(key);
+      if (!chunk) return;
+      const dx = chunk.cx * 16 + 8 - cp.x, dy = chunk.cy * 16 + 8 - cp.y, dz = chunk.cz * 16 + 8 - cp.z;
+      const vis = dx * dx + dy * dy + dz * dz <= r2;
+      if (e.opaque) e.opaque.visible = vis;
+      if (e.transparent) e.transparent.visible = vis;
+    });
+  });
 
   useFrame(() => {
     if (world.dirty.size === 0) return;

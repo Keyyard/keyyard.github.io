@@ -16,7 +16,7 @@ import {
 import { ChunkMeshes, deserializeWorld, loadWorldFile, type WorldData } from "../../playground/world";
 import { BRIDGE, RAMPS, TUNNEL, generateWorld, getRoadPath } from "../../playground/worldgen";
 import { DayNight, TimeController, loadTimeFlow } from "../../playground/env";
-import { BikeEffects, Clouds, Fireflies, LampLights, PostFX, SpeedLines } from "../../playground/fx";
+import { AutoQuality, BikeEffects, Clouds, Fireflies, LampLights, PostFX, SpeedLines } from "../../playground/fx";
 import { BikeModel, PlayerModel, type BikeModelHandle, type PlayerModelHandle } from "../../playground/entities";
 import { InputManager, TouchControls } from "../../playground/input";
 import { EngineSound } from "../../playground/audio";
@@ -294,6 +294,7 @@ export default function PlaygroundApp() {
           <Fireflies world={world} follow={follow} />
           <LampLights world={world} follow={follow} quality={hud.settings.quality} />
           {hud.settings.quality === "high" && <PostFX />}
+          <AutoQuality />
           {editing && EditorScene && (
             <Suspense fallback={null}>
               <EditorScene world={world} input={input} />

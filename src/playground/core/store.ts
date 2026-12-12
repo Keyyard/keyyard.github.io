@@ -55,6 +55,7 @@ export const initialPlayerState = (): PlayerState => ({
 const defaultSettings = (): Settings => ({
   muted: false,
   quality: "high",
+  qualityMode: "auto",
   showTouch: typeof navigator !== "undefined" && navigator.maxTouchPoints > 0,
 });
 

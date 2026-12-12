@@ -8,3 +8,4 @@ export { default as Clouds } from "./Clouds";
 export type { CloudsProps } from "./Clouds";
 export { default as Fireflies } from "./Fireflies";
 export type { FirefliesProps } from "./Fireflies";
+export { default as AutoQuality } from "./AutoQuality";

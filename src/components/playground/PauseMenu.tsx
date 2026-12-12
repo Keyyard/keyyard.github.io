@@ -48,9 +48,14 @@ export default function PauseMenu() {
         <button
           type="button"
           style={pixelButton(C.border)}
-          onClick={() => updateSettings({ quality: hud.settings.quality === "high" ? "low" : "high" })}
+          onClick={() => {
+            const m = hud.settings.qualityMode;
+            if (m === "auto") updateSettings({ qualityMode: "high", quality: "high" });
+            else if (m === "high") updateSettings({ qualityMode: "low", quality: "low" });
+            else updateSettings({ qualityMode: "auto" });
+          }}
         >
-          QUALITY: {hud.settings.quality.toUpperCase()}
+          QUALITY: {hud.settings.qualityMode === "auto" ? `AUTO (${hud.settings.quality.toUpperCase()})` : hud.settings.qualityMode.toUpperCase()}
         </button>
         <div style={{ borderTop: `2px solid ${C.border}`, paddingTop: 8 }}>
           <div style={{ fontFamily: FONT_H, fontSize: "1.2rem", color: C.gold, marginBottom: 6, letterSpacing: "0.08em" }}>
