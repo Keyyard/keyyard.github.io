@@ -127,6 +127,16 @@ export interface IosApp {
 
 export const iosApps: IosApp[] = [
   {
+    title: "Whirr",
+    tagline: "Digicam & film cameras for your iPhone",
+    description:
+      "Pick a little voxel camera and take a photo, and it comes out with that camera's look. No account, no ads, only pure quality.",
+    icon: "https://whirr.keyyard.xyz/apple-touch-icon.png",
+    appStoreUrl: "https://apps.apple.com/app/id6846996574",
+    landingUrl: "https://whirr.keyyard.xyz",
+    platform: "iOS",
+  },
+  {
     title: "Acid Photolab",
     tagline: "Grunge poster maker for iPhone",
     description: "Turn a photo into a grunge poster, zine page or cover.",

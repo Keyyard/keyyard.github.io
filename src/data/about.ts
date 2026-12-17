@@ -66,7 +66,7 @@ export const skillClasses: SkillClass[] = [
       },
       {
         name: "Indie iOS Apps",
-        note: "2 live on the App Store",
+        note: "3 live on the App Store",
         href: "#apps",
       },
     ],
